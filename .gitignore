@@ -1,0 +1,12 @@
+# Jupyter
+.ipynb_checkpoints/
+*.pyc
+__pycache__/
+
+# Data files (too large for GitHub)
+data/raw/*.tsv
+data/processed/*.csv
+
+# System
+.DS_Store
+Thumbs.db
