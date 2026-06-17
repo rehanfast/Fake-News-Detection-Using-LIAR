@@ -209,14 +209,21 @@ All models are evaluated under two problem formulations: **6-class multiclass** 
 <details>
 <summary><strong>LSTM architecture</strong></summary>
 
-```
-text_input (200,)  →  Embedding(20000, 128)  →  LSTM(128)  →  Dropout(0.2)
-                                                                      │
-meta_input  (79,)  →  Dense(64, relu)         →  Dropout(0.2)        │
-                                                       │              │
-                                              Concatenate             │
-                                                   │                  │
-                                              Dense(64, relu)  →  Dropout  →  Output
+```mermaid
+graph TD
+    T[text_input 200] --> E[Embedding 20000, 128]
+    E --> L[LSTM 128]
+    L --> D1[Dropout 0.2]
+    
+    M[meta_input 79] --> D2[Dense 64, relu]
+    D2 --> D3[Dropout 0.2]
+    
+    D1 --> C[Concatenate]
+    D3 --> C
+    
+    C --> D4[Dense 64, relu]
+    D4 --> D5[Dropout]
+    D5 --> O[Output]
 ```
 
 Training: Adam optimiser · Early stopping (patience=2) · ~5–6 epochs to convergence
